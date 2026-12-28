@@ -74,12 +74,12 @@ async function getOrFallback(path, fallback) {
         successes++;
         return { ok: true, value };
       } catch (err2) {
-        failures.push(`${path} -> ${err2.message}`);
+        failures.push(err2.message);
         console.warn(`degraded: ${err2.message}; using previous data for this field`);
         return { ok: false, value: fallback };
       }
     }
-    failures.push(`${path} -> ${err.message}`);
+    failures.push(err.message);
     console.warn(`degraded: ${err.message}; rate-limited, not retrying, using previous data for this field`);
     return { ok: false, value: fallback };
   }
